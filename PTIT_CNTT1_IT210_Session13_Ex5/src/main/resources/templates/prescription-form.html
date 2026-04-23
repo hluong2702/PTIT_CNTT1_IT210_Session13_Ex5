@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/prescriptions/save}" th:object="${prescription}" method="post">
+    <label>Mã bệnh nhân:</label>
+    <input type="text" th:field="*{patientCode}" class="form-control" required/>
+
+    <h4>Danh mục thuốc</h4>
+    <table class="table">
+        <tr th:each="detail, stat : *{details}">
+            <td><input type="text" th:field="*{details[__${stat.index}__].medicineName}" placeholder="Tên thuốc"/></td>
+            <td><input type="number" th:field="*{details[__${stat.index}__].quantity}" placeholder="Số lượng"/></td>
+        </tr>
+    </table>
+    <button type="submit" class="btn btn-success">Lưu đơn thuốc</button>
+    <p th:if="${error}" th:text="${error}" class="text-danger"></p>
+</form>
+</body>
+</html>
